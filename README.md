@@ -1,10 +1,15 @@
-# 美股标普500 & 纳指100 云端择时安卓推送（GitHub Actions 免费版）
+# 美股（标普/纳指）+ A股宽基（沪深300）云端双市场择时安卓推送
 
-本项目无需本地电脑开机，依托 **GitHub Actions** 免费云端容器，在**每周一至周五北京时间 22:30** 自动拉取 `SPY`、`QQQ` 与 `VIX` 最新行情，计算 `MA200` 与 `RSI(14)`，并按**三档保留底仓版（30% / 70% / 100%）**将当日/月末买卖指令推送到你的安卓手机。
+本项目无需本地电脑开机，依托 **GitHub Actions** 免费云端容器，共享**同一个推送密钥**，每天分两个时段精准推送到你的安卓手机（中美法定节假日休市均自动静默免打扰，且内置每月自动保活防 60 天休眠）：
+
+1. **下午 `14:25~14:35`（北京时间，A股收盘/招行场外基金 15:00 截止前）**：
+   运行 `check_ashare.py`，播报 **沪深300** 点位、近10年 PE 估值分位红绿灯、MA200、日/周线 RSI 及中证红利股息率；平时监控突发疯牛止盈/恐慌坑，**每月底最后一个交易日（若遇春节等长假则节后首日自动补发）给出明确的招行基金买卖操作指南**。
+2. **晚上 `22:30~22:40`（北京时间，美股开盘时段）**：
+   运行 `check_signals.py`，监控 **标普500 (`SPY`)**、**纳指100 (`QQQ`)** 与 **`VIX` 恐慌指数**，按三档保留底仓版（`30% / 70% / 100%`）给出当日及月末调仓指令。
 
 ---
 
-## 3 分钟上线步骤
+## 3 分钟上线步骤（只需配置一次，双市场同时生效）
 
 ### 第 1 步：选一种你最顺手的安卓推送渠道（任选其一即可）
 
@@ -23,8 +28,8 @@
 
 1. 打开 GitHub 右上角 **`+` $\rightarrow$ `New repository`**：
    - Repository name 填：`us-market-timing`
-   - 选 **Public**（公开仓库 GitHub Actions 完全不限免费额度；因为密钥放在加密 Secrets 里，代码里没有任何隐私信息，公开也完全安全；私有仓库每月也有 2,000 分钟免费额度，同样绰绰有余，每次运行仅耗 5 秒）。
-2. 在终端执行以下命令把本项目推上去（将 `<你的GitHub用户名>` 换成你自己的）：
+   - 选 **Public**（公开仓库免费额度不限，密钥存在加密 Secrets 中，代码公开完全安全），不勾选创建 README。
+2. 在终端执行以下命令推上去（将 `<你的GitHub用户名>` 换成你自己的）：
 
 ```bash
 cd /Users/wangxiang/.gemini/antigravity/scratch/us-market-timing
@@ -36,11 +41,8 @@ git push -u origin main
 
 ### 第 3 步：填入推送密钥并一键测试手机弹窗
 
-1. 进入该 GitHub 仓库页面 $\rightarrow$ 点击顶部 **`Settings`** $\rightarrow$ 左侧 **`Secrets and variables`** $\rightarrow$ **`Actions`** $\rightarrow$ 点击绿色按钮 **`New repository secret`**：
-   - `Name` 填上表对应的名称（例如 `PUSHPLUS_TOKEN` 或 `FEISHU_WEBHOOK`）
-   - `Secret` 粘贴你拿到的 Token 或 Webhook 链接，点击 **Add secret**。
-2. **立即测试手机弹窗**：
-   - 点击仓库顶部的 **`Actions`** 标签页 $\rightarrow$ 点击左侧 **`US Market Timing Daily Alert`** $\rightarrow$ 点击右侧 **`Run workflow`** 按钮。
-   - 等待约 10 秒，你的安卓手机就会立即收到第一条实时美股信号推送！
-
-> **提示**：GitHub Actions 免费定时任务在整点/半点高峰期偶尔会有 3~10 分钟排队延迟（通常在 22:30~22:40 之间送达），完全不影响看盘与操作。
+1. 进入该 GitHub 仓库页面 $\rightarrow$ 点击顶部 **`Settings`** $\rightarrow$ 左侧 **`Secrets and variables`** $\rightarrow$ **`Actions`** $\rightarrow$ 点击 **`New repository secret`**，填入第 1 步选定的名称和密钥。
+2. 点击顶部 **`Actions`** 标签页，左侧会看到两个工作流：
+   - **`A-Share CSI300 Timing Daily Alert`**（下午 A 股提醒）
+   - **`US Market Timing Daily Alert`**（晚上美股提醒）
+   分别点进去点击右侧 **`Run workflow`**，10 秒内你的安卓手机就会同时收到 A 股和美股两条实时推送卡片！
