@@ -3,7 +3,7 @@ name: US Market Timing Daily Alert
 on:
   schedule:
     # UTC 14:30 = 北京时间 (UTC+8) 每周一至周五晚上 22:30
-    - cron: "30 14 * * 1-5"
+    - cron: "02 15 * * 1-5"
   # 支持在 GitHub Actions 页面一键手动点击 "Run workflow" 测试手机推送
   workflow_dispatch:
 
