@@ -2,8 +2,8 @@ name: A-Share CSI300 Timing Daily Alert
 
 on:
   schedule:
-    # UTC 06:25 = 北京时间 (UTC+8) 每周一至周五下午 14:25（留足时间在招行 15:00 截止前下单）
-    - cron: "25 6 * * 1-5"
+    # UTC 06:27 = 北京时间 (UTC+8) 每周一至周五下午 14:27（留足时间在招行 15:00 截止前下单）
+    - cron: "27 6 * * 1-5"
   # 支持在 GitHub Actions 页面一键手动点击 "Run workflow" 测试手机推送
   workflow_dispatch:
 
